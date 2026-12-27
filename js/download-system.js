@@ -6,33 +6,34 @@ if (!window.applyArtMatchedCanvas) {
         scope.querySelectorAll(".homepage-card-media .homepage-card-image").forEach((img) => {
             if (img.dataset.canvasScan === "done") return;
             img.dataset.canvasScan = "done";
+            const media = img.closest(".homepage-card-media");
+            if (!media) return;
+            const badge = media.querySelector(".homepage-type-chip");
+            const source = (img.currentSrc || img.src || "").split("?")[0].toLowerCase();
+            const isPng = /\\.png$/.test(source) || (badge && badge.textContent.trim().toLowerCase() === "png");
+            if (!isPng) return;
+            media.classList.add("has-transparent-art");
             const paint = () => {
                 if (!img.naturalWidth || !img.naturalHeight) return;
                 try {
                     const canvas = document.createElement("canvas");
-                    canvas.width = 24;
-                    canvas.height = 24;
+                    canvas.width = 24; canvas.height = 24;
                     const ctx = canvas.getContext("2d", { willReadFrequently: true });
                     ctx.drawImage(img, 0, 0, 24, 24);
                     const pixels = ctx.getImageData(0, 0, 24, 24).data;
                     let transparent = 0, count = 0, red = 0, green = 0, blue = 0;
                     for (let i = 0; i < pixels.length; i += 4) {
-                        const alpha = pixels[i + 3];
-                        if (alpha < 220) { transparent++; continue; }
-                        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
-                        const brightness = (r + g + b) / 3;
+                        if (pixels[i + 3] < 220) { transparent++; continue; }
+                        const brightness = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
                         if (brightness < 18 || brightness > 247) continue;
-                        red += r; green += g; blue += b; count++;
+                        red += pixels[i]; green += pixels[i + 1]; blue += pixels[i + 2]; count++;
                     }
                     if (transparent < 24 * 24 * 0.08 || !count) return;
-                    const avg = [red / count, green / count, blue / count];
-                    const pastel = avg.map((value) => Math.round(value * 0.22 + 255 * 0.78));
-                    const media = img.closest(".homepage-card-media");
-                    if (!media) return;
+                    const pastel = [red / count, green / count, blue / count].map(v => Math.round(v * 0.22 + 255 * 0.78));
                     media.style.setProperty("--art-canvas", "rgb(" + pastel.join(" ") + ")");
-                    media.classList.add("has-transparent-art");
+                    media.classList.add("has-art-colour");
                 } catch (error) {
-                    /* Cross-origin images without CORS keep the neutral studio canvas. */
+                    /* Keep the visible checkerboard when cross-origin sampling is blocked. */
                 }
             };
             if (img.complete) paint();
