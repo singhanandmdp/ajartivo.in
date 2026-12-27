@@ -71,5 +71,6 @@
       "source": "/image-sitemap.xml",
       "destination": "https://ajartivo-backend.onrender.com/image-sitemap.xml"
     }
-  ]
+  ],
+  "outputDirectory": "."
 }
