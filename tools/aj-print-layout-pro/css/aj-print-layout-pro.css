@@ -2286,3 +2286,183 @@ body.print-layout-page.is-studio-mode .print-layout-studio {
     grid-template-columns: minmax(0,1fr) !important;
   }
 }
+
+
+/* Dark obsidian theme — restore the intended AJartivo studio appearance */
+body.print-layout-page {
+  background:
+    radial-gradient(ellipse at 12% 4%, rgba(124,58,237,.18), transparent 30%),
+    radial-gradient(ellipse at 88% 12%, rgba(59,130,246,.12), transparent 28%),
+    linear-gradient(180deg,#080b16 0%,#0b1020 52%,#080b16 100%) !important;
+  color: #eef2ff !important;
+}
+.print-layout-backdrop {
+  opacity: .42 !important;
+  background-image:
+    linear-gradient(rgba(148,163,184,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.045) 1px,transparent 1px) !important;
+}
+.print-layout-section {
+  background: linear-gradient(160deg,rgba(18,24,43,.96),rgba(10,15,29,.98)) !important;
+  border-color: rgba(148,163,184,.16) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.3) !important;
+}
+.print-layout-title,
+.print-layout-tool-card h3,
+.print-layout-feature-card h3,
+.print-layout-demo-card h3,
+.print-layout-step-card h3,
+.print-layout-control-head h3,
+.print-layout-preview-head h3,
+.print-layout-status-card h3,
+.print-layout-dropzone h4 {
+  color: #f4f6ff !important;
+}
+.print-layout-title .accent {
+  background: linear-gradient(90deg,#a78bfa 0%,#818cf8 42%,#67e8f9 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+.print-layout-lead,
+.print-layout-section-head .section-copy p,
+.print-layout-feature-card p,
+.print-layout-demo-note,
+.print-layout-step-card p,
+.print-layout-control-head p,
+.print-layout-preview-head p,
+.print-layout-status-card p,
+.print-layout-support-note,
+.print-layout-business-panel-head p,
+.print-layout-business-side-row p {
+  color: #aab6ce !important;
+}
+.print-layout-kicker,
+.print-layout-chip,
+.print-layout-section-label,
+.print-layout-tool-chip,
+.print-layout-step-number,
+.print-layout-status-pill {
+  background: rgba(139,92,246,.13) !important;
+  color: #c4b5fd !important;
+  border-color: rgba(167,139,250,.24) !important;
+}
+.print-layout-tool-card,
+.print-layout-feature-card,
+.print-layout-demo-card,
+.print-layout-step-card,
+.print-layout-control-card,
+.print-layout-preview-card,
+.print-layout-status-card {
+  background: linear-gradient(155deg,rgba(25,33,55,.96),rgba(15,22,39,.98)) !important;
+  border-color: rgba(148,163,184,.15) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.2) !important;
+}
+.print-layout-tool-card:hover,
+.print-layout-tool-card:focus-visible {
+  border-color: rgba(167,139,250,.42) !important;
+  box-shadow: 0 18px 40px rgba(0,0,0,.28) !important;
+}
+.print-layout-feature-card {
+  background: linear-gradient(145deg,rgba(29,38,62,.98),rgba(17,24,42,.98)) !important;
+}
+.print-layout-tool-meta,
+.print-layout-side-toggle,
+.print-layout-dropzone,
+.print-layout-upload-thumb,
+.print-layout-smartfill-panel,
+.print-layout-summary-card,
+.print-layout-checkbox-row label,
+.print-layout-smartfill-options button,
+.print-layout-stage-shell,
+.print-layout-helper-card {
+  background: rgba(9,14,27,.78) !important;
+  border-color: rgba(148,163,184,.18) !important;
+  color: #e2e8f0 !important;
+}
+.print-layout-tool-meta { color: #cbd5e1 !important; }
+.print-layout-tool-launch {
+  background: rgba(139,92,246,.16) !important;
+  border-color: rgba(167,139,250,.28) !important;
+  color: #c4b5fd !important;
+}
+.print-layout-btn.primary,
+.print-layout-tool-open {
+  color: #fff !important;
+  background: linear-gradient(135deg,#7c3aed,#4f46e5) !important;
+  box-shadow: 0 14px 30px rgba(109,40,217,.25) !important;
+}
+.print-layout-btn.secondary,
+.print-layout-secondary-btn,
+.print-layout-ghost-btn {
+  color: #e2e8f0 !important;
+  background: rgba(30,41,59,.78) !important;
+  border-color: rgba(148,163,184,.22) !important;
+}
+.print-layout-control label,
+.print-layout-summary-card strong,
+.print-layout-status-note,
+.print-layout-business-panel-head h4,
+.print-layout-smartfill-panel h4 {
+  color: #e7ecf8 !important;
+}
+.print-layout-control label small,
+.print-layout-summary-card span,
+.print-layout-helper-card span {
+  color: #93a2bd !important;
+}
+.print-layout-control select,
+.print-layout-control input[type="number"],
+.print-layout-control input[type="text"],
+.print-layout-control input[type="color"] {
+  color: #f1f5f9 !important;
+  background: #0b1222 !important;
+  border-color: rgba(148,163,184,.24) !important;
+  color-scheme: dark;
+}
+.print-layout-business-panel {
+  background: rgba(12,19,34,.92) !important;
+  border-color: rgba(148,163,184,.2) !important;
+}
+.print-layout-business-panel .print-layout-control select,
+.print-layout-business-panel .print-layout-control input[type="number"],
+.print-layout-business-panel .print-layout-control input[type="text"],
+.print-layout-business-panel .print-layout-control input[type="color"] {
+  background: #080f1d !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148,163,184,.25) !important;
+  color-scheme: dark;
+}
+.print-layout-side-toggle button { color: #cbd5e1 !important; }
+.print-layout-side-toggle button.is-active {
+  color: #fff !important;
+  background: linear-gradient(135deg,#7c3aed,#4f46e5) !important;
+}
+.print-layout-checkbox-row label {
+  color: #e2e8f0 !important;
+}
+.print-layout-stage-shell {
+  background:
+    radial-gradient(circle at 18% 18%,rgba(139,92,246,.1),transparent 22%),
+    #0a1020 !important;
+}
+.print-layout-status-pill {
+  background: rgba(139,92,246,.13) !important;
+  color: #c4b5fd !important;
+}
+.print-layout-business-panel-head h4 { color: #f1f5f9 !important; }
+.print-layout-business-panel .print-layout-control label { color: #e7ecf8 !important; }
+.print-layout-smartfill-options button { color: #dbe4f3 !important; }
+.print-layout-smartfill-options button.is-active {
+  background: rgba(124,58,237,.24) !important;
+  border-color: rgba(167,139,250,.4) !important;
+  color: #ddd6fe !important;
+}
+.print-layout-step-icon {
+  background: rgba(139,92,246,.14) !important;
+  border-color: rgba(167,139,250,.24) !important;
+  color: #c4b5fd !important;
+}
+@media (prefers-color-scheme: light) {
+  body.print-layout-page { color-scheme: dark; }
+}
