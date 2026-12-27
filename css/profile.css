@@ -944,3 +944,13 @@ body {
         display: none;
     }
 }
+
+
+/* AJARTIVO — member studio refresh */
+body{background:radial-gradient(ellipse at 12% 8%,rgba(129,93,255,.2),transparent 30%),radial-gradient(ellipse at 90% 20%,rgba(214,255,103,.07),transparent 24%),#090b13!important;color:#f6f7fb!important;font-family:Inter,Arial,sans-serif!important}
+.profile-summary-card,.profile-details-card,.profile-data-section,.profile-premium-panel{border-color:rgba(255,255,255,.12)!important;background:linear-gradient(145deg,rgba(23,28,44,.96),rgba(12,15,25,.96))!important;color:#f6f7fb!important;box-shadow:0 26px 75px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)}
+.profile-summary-card{background:radial-gradient(circle at 80% 8%,rgba(214,255,103,.15),transparent 30%),linear-gradient(145deg,#171a2a,#101421)!important}
+.profile-summary-card :is(h1,h2,h3),.profile-details-card :is(h1,h2,h3){color:#fff!important}
+.profile-summary-card p,.profile-details-card p{color:#aeb6c7}
+.profile-primary-btn{background:linear-gradient(110deg,#d6ff67,#b9f34c)!important;color:#11150a!important;border:0!important;box-shadow:0 10px 30px rgba(214,255,103,.18)!important}
+@media(prefers-reduced-motion:reduce){.profile-page-shell *{animation:none!important;transition:none!important}}
