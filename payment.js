@@ -435,6 +435,16 @@
 
                         await refreshAccountSummary();
                         emitAccountUpdated(result.account || null);
+                        if (window.AjArtivoAnalytics) window.AjArtivoAnalytics.track("purchase", {
+                            transaction_id: cleanText(result && (result.payment_id || response.razorpay_payment_id)),
+                            currency: cleanText(order && order.currency) || "INR",
+                            items: [{
+                                item_id: cleanText(planId),
+                                item_name: cleanText(order && order.plan_name) || "Premium Subscription",
+                                item_category: "subscription",
+                                quantity: 1
+                            }]
+                        });
                         resolve(result);
                     } catch (error) {
                         reject(error);
