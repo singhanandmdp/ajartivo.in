@@ -173,7 +173,7 @@
     },
     {
       "source": "/product/:path*",
-      "destination": "/product.html"
+      "destination": "https://ajartivo-backend.onrender.com/product/:path*"
     },
     {
       "source": "/sitemap.xml",
