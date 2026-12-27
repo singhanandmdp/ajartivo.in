@@ -5838,3 +5838,43 @@ button:hover,.btn:hover,.primary-btn:hover,.download-btn:hover{transform:transla
 }
 @keyframes ajNavReveal { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .aj-nav-link,.aj-nav-group summary,.aj-nav-sublist { transition:none !important; animation:none !important; } }
+
+
+/* AJARTIVO — remove leftover light surfaces from the dark discovery UI */
+.filter-bar,
+.search-page .filter-bar,
+.search-page .filter-group,
+.search-page .sort-group {
+  background: rgba(17, 21, 34, .94) !important;
+  color: #eef0f7 !important;
+  border-color: rgba(255,255,255,.13) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.28) !important;
+}
+.filter-select,
+.search-page select,
+.search-page input,
+.clear-filter-btn,
+.search-page .pagination button:not(.active) {
+  color: #edf0f8 !important;
+  color-scheme: dark;
+  background: #171c2b !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+.filter-select:focus,
+.search-page select:focus,
+.search-page input:focus {
+  border-color: rgba(167,139,250,.7) !important;
+  outline: 2px solid rgba(167,139,250,.16) !important;
+}
+.clear-filter-btn:hover,
+.search-page .pagination button:not(.active):hover {
+  color: #e6ff9b !important;
+  background: #22283a !important;
+  border-color: rgba(214,255,103,.35) !important;
+}
+.active-filter-chip {
+  color: #e5ffae !important;
+  background: rgba(214,255,103,.09) !important;
+  border-color: rgba(214,255,103,.22) !important;
+}
