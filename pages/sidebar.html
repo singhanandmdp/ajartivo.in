@@ -1,79 +1,61 @@
-<aside class="sidebar-inner">
-  <div class="sidebar-header">
-    <h3 class="sidebar-title">Browse Products</h3>
-    <button class="sidebar-close" id="sidebarClose">
-      <img src="/icons/close.svg" class="icon-svg" alt="Close">
-    </button>
+<aside class="sidebar-inner aj-sidebar-inner">
+  <div class="sidebar-header aj-sidebar-brand">
+    <a class="aj-sidebar-logo" href="/" aria-label="AJartivo home"><span class="aj-logo-mark">AJ</span><span class="aj-logo-copy"><strong>AJartivo</strong><small>Creative workspace</small></span></a>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation"><img src="/icons/close.svg" class="icon-svg" alt=""></button>
   </div>
 
-  <div class="sidebar-section">
-    <div class="sidebar-category">
-      <h4 class="category-title">
-        <span class="cat-left">
-          <img src="/icons/psd.svg" class="icon-svg" alt="PSD">
-          PSD Designs
-        </span>
-        <span class="count" id="psdCount">0</span>
-      </h4>
-      <ul class="category-list">
-        <li><a href="/pages/search?category=PSD&q=Birthday%20Banner">Birthday Banner</a></li>
-        <li><a href="/pages/search?category=PSD&q=Shop%20Banner">Shop Banner</a></li>
-        <li><a href="/pages/search?category=PSD&q=Flex%20Banner">Flex Banner</a></li>
-        <li><a href="/pages/search?category=PSD&q=Political%20Banner">Political Banner</a></li>
-      </ul>
+  <nav class="aj-sidebar-nav" aria-label="Creative workspace navigation">
+    <p class="aj-nav-label">WORKSPACE</p>
+    <a class="aj-nav-link" href="/"><span class="aj-nav-icon">⌂</span><span>Home</span></a>
+    <a class="aj-nav-link" href="/pages/search"><span class="aj-nav-icon">⌕</span><span>Discover designs</span></a>
+    <a class="aj-nav-link" href="/tools/dashboard"><span class="aj-nav-icon">✳</span><span>All creative tools</span><span class="aj-nav-arrow">↗</span></a>
+
+    <p class="aj-nav-label">DESIGN LIBRARY</p>
+    <details class="aj-nav-group" open>
+      <summary><span class="aj-nav-icon aj-format-psd">Ps</span><span>Photoshop / PSD</span><span class="aj-nav-count" id="psdCount">0</span></summary>
+      <div class="aj-nav-sublist">
+        <a href="/pages/search?category=PSD&q=Birthday%20Banner">Birthday Banner</a>
+        <a href="/pages/search?category=PSD&q=Shop%20Banner">Shop Banner</a>
+        <a href="/pages/search?category=PSD&q=Flex%20Banner">Flex Banner</a>
+        <a href="/pages/search?category=PSD&q=Political%20Banner">Political Banner</a>
+      </div>
+    </details>
+    <details class="aj-nav-group">
+      <summary><span class="aj-nav-icon aj-format-cdr">Cr</span><span>CorelDRAW / CDR</span><span class="aj-nav-count" id="cdrCount">0</span></summary>
+      <div class="aj-nav-sublist">
+        <a href="/pages/search?category=CDR&q=Logo">Logo</a>
+        <a href="/pages/search?category=CDR&q=Vector%20Art">Vector Art</a>
+        <a href="/pages/search?category=CDR&q=Invitation">Invitation</a>
+        <a href="/pages/search?category=CDR&q=Sticker">Sticker</a>
+      </div>
+    </details>
+    <details class="aj-nav-group">
+      <summary><span class="aj-nav-icon aj-format-ai">Ai</span><span>Illustrator / AI</span><span class="aj-nav-count" id="aiCount">0</span></summary>
+      <div class="aj-nav-sublist">
+        <a href="/pages/search?category=AI&q=Logo%20Design">Logo Design</a>
+        <a href="/pages/search?category=AI&q=Vector%20Tracing">Vector Tracing</a>
+        <a href="/pages/search?category=AI&q=Icon%20Design">Icon Design</a>
+        <a href="/pages/search?category=AI&q=Packaging%20Design">Packaging Design</a>
+      </div>
+    </details>
+    <a class="aj-nav-link" href="/pages/search?category=PNG"><span class="aj-nav-icon">▧</span><span>PNG &amp; Elements</span></a>
+
+    <p class="aj-nav-label">CREATIVE TOOLS</p>
+    <a class="aj-nav-link" href="/tools/Aj%20Pixel%20Cut/website/"><span class="aj-nav-icon">◈</span><span>Pixel Cut</span><span class="aj-nav-new">AI</span></a>
+    <a class="aj-nav-link" href="/tools/aj-pixel-enhancer/"><span class="aj-nav-icon">✧</span><span>Pixel Enhancer</span></a>
+    <a class="aj-nav-link" href="/tools/image-converter/"><span class="aj-nav-icon">▣</span><span>Image Converter</span></a>
+    <a class="aj-nav-link" href="/tools/aj-print-layout-pro/"><span class="aj-nav-icon">▤</span><span>Print Layout Pro</span></a>
+
+    <p class="aj-nav-label">YOUR ACCOUNT</p>
+    <a class="aj-nav-link" href="/pages/profile"><span class="aj-nav-icon">◎</span><span>My profile</span></a>
+    <a class="aj-nav-link" href="/premium"><span class="aj-nav-icon">✦</span><span>Premium membership</span></a>
+  </nav>
+
+  <div class="aj-sidebar-footer">
+    <div id="memberAccess" class="member-access">
+      <div class="member-text"><h5>Unlock your creative flow</h5><p>Get premium design files and member benefits.</p></div>
+      <a href="/login" class="member-login-btn"><img src="/icons/login.svg" class="icon-svg" alt="">Login / Join</a>
     </div>
-
-    <div class="sidebar-category">
-      <h4 class="category-title">
-        <span class="cat-left">
-          <img src="/icons/cdr.svg" class="icon-svg" alt="CDR">
-          CorelDRAW Designs
-        </span>
-        <span class="count" id="cdrCount">0</span>
-      </h4>
-      <ul class="category-list">
-        <li><a href="/pages/search?category=CDR&q=Logo">Logo</a></li>
-        <li><a href="/pages/search?category=CDR&q=Vector%20Art">Vector Art</a></li>
-        <li><a href="/pages/search?category=CDR&q=Invitation">Invitation</a></li>
-        <li><a href="/pages/search?category=CDR&q=Sticker">Sticker</a></li>
-      </ul>
-    </div>
-
-    <div class="sidebar-category">
-      <h4 class="category-title">
-        <span class="cat-left">
-          <img src="/icons/ai.svg" class="icon-svg" alt="AI">
-          Illustrator Designs
-        </span>
-        <span class="count" id="aiCount">0</span>
-      </h4>
-      <ul class="category-list">
-        <li><a href="/pages/search?category=AI&q=Logo%20Design">Logo Design</a></li>
-        <li><a href="/pages/search?category=AI&q=Vector%20Tracing">Vector Tracing</a></li>
-        <li><a href="/pages/search?category=AI&q=Icon%20Design">Icon Design</a></li>
-        <li><a href="/pages/search?category=AI&q=Packaging%20Design">Packaging Design</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="sidebar-links">
-    <a href="/about/" class="sidebar-link-box">About</a>
-    <a href="/tools/dashboard" class="sidebar-link-box">Designer Tools</a>
-    <a href="/pages/license" class="sidebar-link-box">License Info</a>
-    <a href="/pages/contact" class="sidebar-link-box">Contact</a>
-    <a href="/refund" class="sidebar-link-box">Refund Policy</a>
-    <a href="/terms" class="sidebar-link-box">Terms &amp; Conditions</a>
-  </div>
-
-  <div id="memberAccess" class="member-access">
-    <div class="member-text">
-      <h5>Member Access</h5>
-      <p>Login to download premium product files.</p>
-    </div>
-
-    <a href="/login" class="member-login-btn">
-      <img src="/icons/login.svg" class="icon-svg" alt="Login">
-      Login
-    </a>
+    <div class="aj-sidebar-footlinks"><a href="/about/">About</a><a href="/pages/license">License</a><a href="/pages/contact">Contact</a></div>
   </div>
 </aside>
