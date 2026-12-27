@@ -188,3 +188,13 @@ body {
         flex-wrap: wrap;
     }
 }
+
+
+/* AJARTIVO — discovery canvas */
+body{background:radial-gradient(ellipse at 10% 4%,rgba(132,93,255,.16),transparent 28%),#090b13!important;color:#f7f7fb!important}
+.search-page{max-width:1440px;padding-top:46px}
+#searchTitle{font-size:clamp(30px,4vw,52px);letter-spacing:-.045em;color:#fff}
+.search-meta{color:#aab2c3}
+.filter-bar{background:rgba(20,24,38,.9)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important;box-shadow:0 20px 55px rgba(0,0,0,.2)!important}
+.filter-select,.clear-filter-btn,.pagination button{background:#151a29!important;color:#f4f5fa!important;border-color:rgba(255,255,255,.14)!important}
+.pagination button.active{background:#d6ff67!important;color:#111!important}
