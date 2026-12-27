@@ -1,3 +1,46 @@
+
+/* Give transparent PNG artwork a soft, artwork-matched presentation canvas. */
+if (!window.applyArtMatchedCanvas) {
+    window.applyArtMatchedCanvas = function (root) {
+        const scope = root && root.querySelectorAll ? root : document;
+        scope.querySelectorAll(".homepage-card-media .homepage-card-image").forEach((img) => {
+            if (img.dataset.canvasScan === "done") return;
+            img.dataset.canvasScan = "done";
+            const paint = () => {
+                if (!img.naturalWidth || !img.naturalHeight) return;
+                try {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = 24;
+                    canvas.height = 24;
+                    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+                    ctx.drawImage(img, 0, 0, 24, 24);
+                    const pixels = ctx.getImageData(0, 0, 24, 24).data;
+                    let transparent = 0, count = 0, red = 0, green = 0, blue = 0;
+                    for (let i = 0; i < pixels.length; i += 4) {
+                        const alpha = pixels[i + 3];
+                        if (alpha < 220) { transparent++; continue; }
+                        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+                        const brightness = (r + g + b) / 3;
+                        if (brightness < 18 || brightness > 247) continue;
+                        red += r; green += g; blue += b; count++;
+                    }
+                    if (transparent < 24 * 24 * 0.08 || !count) return;
+                    const avg = [red / count, green / count, blue / count];
+                    const pastel = avg.map((value) => Math.round(value * 0.22 + 255 * 0.78));
+                    const media = img.closest(".homepage-card-media");
+                    if (!media) return;
+                    media.style.setProperty("--art-canvas", "rgb(" + pastel.join(" ") + ")");
+                    media.classList.add("has-transparent-art");
+                } catch (error) {
+                    /* Cross-origin images without CORS keep the neutral studio canvas. */
+                }
+            };
+            if (img.complete) paint();
+            else img.addEventListener("load", paint, { once: true });
+        });
+    };
+}
+
 const AJARTIVO_BOOT_KEY = "__ajartivoScriptBooted";
 const AJARTIVO_PARTIAL_CACHE_VERSION = "20260605-1";
 const AJARTIVO_PARTIAL_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
@@ -959,6 +1002,7 @@ function renderSearchDesignCards(container, designs) {
         });
 
     container.replaceChildren(fragment);
+    window.applyArtMatchedCanvas(container);
     container.dataset.renderSignature = signature;
 }
 
