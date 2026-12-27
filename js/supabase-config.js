@@ -172,7 +172,7 @@
 
             try {
                 const limit = Number(requestOptions.limit) > 0 ? Number(requestOptions.limit) : null;
-                const result = await supabase.from("designs").select(DESIGNS_SELECT_FIELDS);
+                const result = await supabase.from("designs_public").select(DESIGNS_SELECT_FIELDS);
 
                 if (result.error) {
                     throw result.error;
@@ -228,7 +228,7 @@
             return fetchDesignBySlug(designId);
         }
         const cachedDesign = getCachedDesignById(designId);
-        const result = await readSingleDesign("designs", "id", designId);
+        const result = await readSingleDesign("designs_public", "id", designId);
 
         if (result.error) {
             console.error("Supabase design fetch failed:", result.error);
