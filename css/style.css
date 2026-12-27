@@ -6079,3 +6079,27 @@ button:hover,.btn:hover,.primary-btn:hover,.download-btn:hover{transform:transla
   background: transparent !important;
   filter: drop-shadow(0 8px 12px rgba(22,25,35,.12));
 }
+
+
+/* Sidebar format identity and responsive menu-toggle behaviour */
+.aj-nav-group-name { display:grid; gap:1px; min-width:0; line-height:1.12; }
+.aj-nav-group-name strong { color:#e9ebf3; font-size:12px; font-weight:800; letter-spacing:-.015em; }
+.aj-nav-group-name small { color:#818ba0; font-size:9px; font-weight:650; letter-spacing:.035em; }
+.aj-format-psd { color:#31a8ff !important; background:#001e36 !important; border:1px solid rgba(49,168,255,.32) !important; font-size:12px !important; font-weight:900 !important; letter-spacing:-.06em; }
+.aj-format-cdr { color:#f4a340 !important; background:#35200d !important; border:1px solid rgba(244,163,64,.3) !important; font-size:10px !important; font-weight:900 !important; }
+.aj-format-ai { color:#ff9a52 !important; background:#351a0b !important; border:1px solid rgba(255,154,82,.3) !important; font-size:11px !important; font-weight:900 !important; letter-spacing:-.05em; }
+.aj-nav-group summary { gap:10px !important; }
+.aj-nav-group summary .aj-nav-count { margin-left:auto !important; }
+@media (min-width:1025px) {
+  body.sidebar-collapsed { padding-left:0 !important; }
+  body.sidebar-collapsed .sidebar { transform:translateX(-102%) !important; opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+  body.sidebar-collapsed .menu-icon { background:#1d2332 !important; border-color:rgba(214,255,103,.32) !important; }
+  body.sidebar-collapsed .menu-icon .line { stroke:#d6ff67 !important; }
+}
+.menu-icon { display:grid !important; place-items:center !important; cursor:pointer !important; }
+.menu-icon svg { width:22px !important; height:22px !important; overflow:visible; }
+.menu-icon .line { fill:none !important; stroke:#f4f5fa !important; stroke-width:7 !important; stroke-linecap:round !important; transition:transform .2s ease,opacity .2s ease !important; }
+.menu-icon:hover { border-color:rgba(214,255,103,.35) !important; background:#252c3d !important; }
+@media (max-width:1024px) {
+  .menu-icon { width:40px !important; height:40px !important; }
+}
