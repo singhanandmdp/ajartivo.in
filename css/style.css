@@ -5878,3 +5878,66 @@ button:hover,.btn:hover,.primary-btn:hover,.download-btn:hover{transform:transla
   background: rgba(214,255,103,.09) !important;
   border-color: rgba(214,255,103,.22) !important;
 }
+
+
+/* AJARTIVO premium header: eliminate remaining light surfaces */
+.header {
+  background: linear-gradient(115deg, rgba(8,10,18,.97), rgba(16,19,31,.94) 52%, rgba(9,12,22,.97)) !important;
+  border-bottom-color: rgba(167,139,250,.22) !important;
+}
+.header::after {
+  background: linear-gradient(90deg, rgba(167,139,250,.07), transparent 32%, transparent 72%, rgba(214,255,103,.045)) !important;
+}
+.logo-copy strong { color: #f7f7fb !important; text-shadow: 0 2px 18px rgba(167,139,250,.18); }
+.logo-copy span { color: #a6adbd !important; }
+.header-search {
+  background: #141827 !important;
+  border-color: rgba(167,139,250,.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 12px 32px rgba(0,0,0,.28) !important;
+}
+.header-search input { color: #f7f7fb !important; caret-color: #d6ff67; }
+.header-search input::placeholder { color: #858da1 !important; }
+.header-mic-btn {
+  background: #202638 !important;
+  color: #c5cada !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.09) !important;
+}
+.header-mic-btn:hover { background: #2a3146 !important; color: #d6ff67 !important; }
+.header-mic-btn.is-listening {
+  background: rgba(127,29,29,.42) !important;
+  color: #fca5a5 !important;
+}
+.main-nav {
+  background: rgba(20,24,39,.94) !important;
+  border-color: rgba(167,139,250,.24) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.26) !important;
+}
+.main-nav a { color: #e7e9f2 !important; }
+.main-nav a:hover { color: #d6ff67 !important; }
+.nav-divider { background: rgba(255,255,255,.14) !important; }
+.header .icon-svg { filter: brightness(0) invert(1) !important; }
+.header .login-btn {
+  background: linear-gradient(135deg, #252b3c, #191f30) !important;
+  color: #f7f7fb !important;
+  border-color: rgba(214,255,103,.24) !important;
+}
+.header .login-btn:hover {
+  background: linear-gradient(135deg, #343d52, #242b40) !important;
+  color: #d6ff67 !important;
+}
+.menu-icon, .mobile-search-btn, .mobile-tools-btn {
+  background: #171c2c !important;
+  border-color: rgba(167,139,250,.25) !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.3) !important;
+}
+.menu-icon img, .mobile-search-btn img { filter: brightness(0) invert(1) !important; }
+.dropdown-menu, .explore-dropdown .explore-menu {
+  background: #151a29 !important;
+  border-color: rgba(167,139,250,.22) !important;
+}
+.dropdown-menu a, .explore-dropdown .explore-menu a { color: #e7e9f2 !important; }
+.dropdown-menu a:hover, .explore-dropdown .explore-menu a:hover {
+  background: #242b40 !important;
+  color: #d6ff67 !important;
+}
+.explore-dropdown .explore-divider { border-top-color: rgba(255,255,255,.12) !important; }
