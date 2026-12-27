@@ -6031,3 +6031,24 @@ button:hover,.btn:hover,.primary-btn:hover,.download-btn:hover{transform:transla
   .product-grid,.trending-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
   .product-card,.design-card { padding:6px !important; border-radius:12px !important; }
 }
+
+
+/* Transparent PNG studio canvas — soft tone sampled from the artwork */
+.homepage-card-media {
+  background: radial-gradient(circle at 50% 35%,rgba(255,255,255,.08),transparent 66%),#252936 !important;
+  overflow:hidden !important;
+  isolation:isolate;
+}
+.homepage-card-media.has-transparent-art {
+  background: var(--art-canvas, #e9eaf0) !important;
+}
+.homepage-card-media.has-transparent-art .homepage-card-image {
+  object-fit:contain !important;
+  object-position:center !important;
+  padding:clamp(10px,2.2%,18px) !important;
+  background:transparent !important;
+  filter:drop-shadow(0 10px 12px rgba(22,25,35,.14));
+}
+.homepage-card-media:not(.has-transparent-art) .homepage-card-image {
+  background:transparent !important;
+}
