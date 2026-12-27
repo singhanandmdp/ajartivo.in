@@ -168,7 +168,7 @@
   ],
   "rewrites": [
     {
-      "source": "/tools/ajartivo-print-layout-pro/studio",
+      "source": "/tools/aj-print-layout-pro/studio",
       "destination": "/tools/aj-print-layout-pro/studio.html"
     },
     {
