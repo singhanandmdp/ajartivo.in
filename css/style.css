@@ -5733,3 +5733,23 @@ body.sidebar-open {
         border-radius: 18px;
     }
 }
+
+
+/* AJARTIVO — Creative Workspace visual refresh */
+:root{--aj-ink:#080a12;--aj-panel:#111522;--aj-panel-2:#171c2c;--aj-line:rgba(255,255,255,.1);--aj-muted:#a6adbd;--aj-white:#f7f7fb;--aj-lime:#d6ff67;--aj-violet:#a78bfa;--aj-cyan:#67e8f9;--aj-radius:24px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(116,83,255,.16),transparent 30%),radial-gradient(ellipse at 90% 25%,rgba(214,255,103,.07),transparent 24%),#080a12!important;color:var(--aj-white)!important}
+::selection{background:var(--aj-lime);color:#10130b}
+.header{background:rgba(9,11,19,.78)!important;border-bottom:1px solid var(--aj-line)!important;box-shadow:0 12px 45px rgba(0,0,0,.22)!important;backdrop-filter:blur(24px) saturate(150%)!important}
+.header::before{height:1px!important;background:linear-gradient(90deg,transparent,var(--aj-violet),var(--aj-lime),var(--aj-cyan),transparent)!important;opacity:.8}
+.header a,.header button{transition:color .22s ease,transform .22s ease,background .22s ease}
+.header a:hover{color:var(--aj-lime)!important}
+button,.btn,.primary-btn,.download-btn{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+button:hover,.btn:hover,.primary-btn:hover,.download-btn:hover{transform:translateY(-2px)}
+:where(.design-card,.product-card,.why-card,.category-card,.tool-card,.feature-card,.plan-card){border:1px solid var(--aj-line)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(26,31,47,.96),rgba(13,16,27,.96))!important;box-shadow:0 18px 50px rgba(0,0,0,.18)!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease!important}
+:where(.design-card,.product-card,.why-card,.category-card,.tool-card,.feature-card,.plan-card):hover{transform:translateY(-6px)!important;border-color:rgba(214,255,103,.38)!important;box-shadow:0 28px 70px rgba(0,0,0,.32),0 0 35px rgba(167,139,250,.08)!important}
+:where(h1,h2,h3){letter-spacing:-.035em}
+:focus-visible{outline:2px solid var(--aj-lime)!important;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.header{animation:ajHeaderIn .7s ease both}@keyframes ajHeaderIn{from{transform:translateY(-14px);opacity:0}to{transform:translateY(0);opacity:1}}}
+@media(max-width:768px){.header{padding-inline:14px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
