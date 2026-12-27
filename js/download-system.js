@@ -846,9 +846,9 @@
 
     function getProductMetaDescription(product, seoBaseTitle, fullDescription) {
         let text = cleanText(fullDescription)
-            .replace(/^product description\\s*/i, '')
+            .replace(/^product description\s*/i, '')
             .replace(/^[“”"']+/, '')
-            .replace(/\\s+/g, ' ')
+            .replace(/\s+/g, ' ')
             .trim();
 
         if (/high-quality design file with clean and professional layout/i.test(text)) {
