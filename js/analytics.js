@@ -28,7 +28,7 @@
             var safe = {};
             var source = parameters && typeof parameters === "object" ? parameters : {};
             Object.keys(source).forEach(function (key) {
-                if (/email|user.?id|phone|name|address|token|signature/i.test(key)) return;
+                if (/email|user.?id|phone|address|token|signature|full.?name|first.?name|last.?name/i.test(key)) return;
                 var value = source[key];
                 if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
                     safe[key] = value;
