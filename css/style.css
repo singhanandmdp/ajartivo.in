@@ -6052,3 +6052,30 @@ button:hover,.btn:hover,.primary-btn:hover,.download-btn:hover{transform:transla
 .homepage-card-media:not(.has-transparent-art) .homepage-card-image {
   background:transparent !important;
 }
+
+
+/* Real transparency checkerboard for PNG artwork cards */
+.homepage-card-media.has-transparent-art {
+  background-color: #f2f2f2 !important;
+  background-image:
+    linear-gradient(45deg, #d2d2d2 25%, transparent 25%),
+    linear-gradient(-45deg, #d2d2d2 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d2d2d2 75%),
+    linear-gradient(-45deg, transparent 75%, #d2d2d2 75%) !important;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0 !important;
+  background-size: 16px 16px !important;
+}
+.homepage-card-media.has-transparent-art.has-art-colour {
+  background-color: var(--art-canvas, #f2f2f2) !important;
+  background-image:
+    linear-gradient(45deg, rgba(65,72,88,.12) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(65,72,88,.12) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(65,72,88,.12) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(65,72,88,.12) 75%) !important;
+}
+.homepage-card-media.has-transparent-art .homepage-card-image {
+  object-fit: contain !important;
+  padding: 12px !important;
+  background: transparent !important;
+  filter: drop-shadow(0 8px 12px rgba(22,25,35,.12));
+}
