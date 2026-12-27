@@ -4,28 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Results - AJartivo</title>
-    <meta name="robots" content="index,follow">
-    <script>
-        (function () {
-            var url = new URL(window.location.href);
-            var canonicalUrl = new URL(window.location.origin + "/pages/search");
-            var category = String(url.searchParams.get("category") || "").trim();
-
-            if (category) {
-                canonicalUrl.searchParams.set("category", category);
-            }
-
-            var link = document.querySelector('link[rel="canonical"]');
-            if (!link) {
-                link = document.createElement("link");
-                link.rel = "canonical";
-                document.head.appendChild(link);
-            }
-
-            link.href = canonicalUrl.toString();
-        })();
-    </script>
+    <title>Design Library Search - AJartivo</title>
+    <meta name="description" content="Search AJartivo design assets by file format, licence, orientation, colour, and popularity.">
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="https://www.ajartivo.in/pages/search">
     <link rel="stylesheet" href="../css/search.css">
 </head>
 
@@ -33,7 +15,7 @@
     <div id="site-header"></div>
 
     <section class="search-page">
-        <h2 id="searchTitle">Search Results</h2>
+        <h1 id="searchTitle">All Designs</h1>
 
         <div class="filter-bar">
             <div class="filter-group">

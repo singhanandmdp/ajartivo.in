@@ -1,34 +1,22 @@
-﻿User-agent: Googlebot-Image
+User-agent: Googlebot-Image
 Disallow: /icons/
 Disallow: /tools/icons/
-Disallow: /login
-Disallow: /signup
-Disallow: /dashboard
-Disallow: /pages/profile
-Disallow: /Profile
 Disallow: /pages/header
 Disallow: /pages/footer
 Disallow: /pages/sidebar
 Disallow: /images/default-user.png
 Disallow: /images/logo.webp
 Disallow: /images/watermark.png
-Disallow: /images/Hero/
 
 User-agent: *
 Disallow: /icons/
 Disallow: /tools/icons/
-Disallow: /login
-Disallow: /signup
-Disallow: /dashboard
-Disallow: /pages/profile
-Disallow: /Profile
 Disallow: /pages/header
 Disallow: /pages/footer
 Disallow: /pages/sidebar
 Disallow: /images/default-user.png
 Disallow: /images/logo.webp
 Disallow: /images/watermark.png
-Disallow: /images/Hero/
 
 Sitemap: https://www.ajartivo.in/sitemap.xml
 Sitemap: https://www.ajartivo.in/image-sitemap.xml

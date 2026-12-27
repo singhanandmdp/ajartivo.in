@@ -11,8 +11,7 @@ const ROOT_DIR = __dirname;
 // Dynamic Sitemap Endpoint (always serves freshest products)
 app.get(['/sitemap.xml', '/sitemap'], async (req, res) => {
     try {
-        const force = req.query.refresh === '1' || req.query.force === 'true';
-        const xml = await sitemapService.getSitemapXml(force);
+        const xml = await sitemapService.getSitemapXml(false);
         res.header('Content-Type', 'application/xml; charset=utf-8');
         res.header('Cache-Control', 'public, max-age=60, s-maxage=3600');
         res.send(xml);
@@ -25,8 +24,7 @@ app.get(['/sitemap.xml', '/sitemap'], async (req, res) => {
 // Dynamic Image Sitemap Endpoint
 app.get('/image-sitemap.xml', async (req, res) => {
     try {
-        const force = req.query.refresh === '1' || req.query.force === 'true';
-        const xml = await sitemapService.getImageSitemapXml(force);
+        const xml = await sitemapService.getImageSitemapXml(false);
         res.header('Content-Type', 'application/xml; charset=utf-8');
         res.header('Cache-Control', 'public, max-age=60, s-maxage=3600');
         res.send(xml);
@@ -34,30 +32,6 @@ app.get('/image-sitemap.xml', async (req, res) => {
         console.error('[Server] Image sitemap generation error:', err);
         res.status(500).send('Error generating image sitemap');
     }
-});
-
-// Sitemap Management API for instant refresh and statistics
-app.get(['/api/sitemap/refresh', '/api/sitemap/invalidate'], async (req, res) => {
-    res.header('Access-Control-Allow-Origin', '*');
-    try {
-        sitemapService.invalidateCache();
-        await sitemapService.getSitemapXml(true);
-        res.json({
-            success: true,
-            message: 'Sitemap refreshed successfully with latest products',
-            stats: sitemapService.getStats()
-        });
-    } catch (err) {
-        res.status(500).json({ success: false, error: err.message });
-    }
-});
-
-app.get('/api/sitemap/status', (req, res) => {
-    res.header('Access-Control-Allow-Origin', '*');
-    res.json({
-        success: true,
-        stats: sitemapService.getStats()
-    });
 });
 
 // Serve product.html for /product or /product/*
@@ -77,9 +51,7 @@ app.use((req, res, next) => {
 
 // Designs API endpoint fallback with CORS
 app.get(['/designs', '/api/designs'], (req, res) => {
-    res.header('Access-Control-Allow-Origin', '*');
-    res.header('Access-Control-Allow-Methods', 'GET, OPTIONS');
-    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.header('Cache-Control', 'public, max-age=60');
 
     const designsPath = path.join(ROOT_DIR, 'designs.json');
     if (fs.existsSync(designsPath)) {
