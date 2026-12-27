@@ -6103,3 +6103,115 @@ button:hover,.btn:hover,.primary-btn:hover,.download-btn:hover{transform:transla
 @media (max-width:1024px) {
   .menu-icon { width:40px !important; height:40px !important; }
 }
+
+
+/* Complete the premium dark system through the homepage benefits and footer */
+.why-ajartivo {
+  position:relative !important;
+  margin-top:0 !important;
+  padding:clamp(42px,6vw,76px) clamp(18px,4vw,48px) !important;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(124,92,246,.13),transparent 42%),
+    radial-gradient(ellipse at 90% 100%,rgba(214,255,103,.055),transparent 36%),
+    #0b0e17 !important;
+  border-top:1px solid rgba(255,255,255,.055) !important;
+  border-bottom:1px solid rgba(255,255,255,.055) !important;
+}
+.why-ajartivo h2 {
+  color:#f4f5fa !important;
+  text-align:center !important;
+  margin:0 0 26px !important;
+  font-size:clamp(23px,3vw,32px) !important;
+  letter-spacing:-.035em !important;
+}
+.why-ajartivo .why-grid { gap:14px !important; }
+.why-ajartivo .why-card {
+  min-height:132px !important;
+  padding:24px 20px !important;
+  border-radius:18px !important;
+  background:linear-gradient(145deg,#191e2c,#111521) !important;
+  border:1px solid rgba(255,255,255,.075) !important;
+  box-shadow:0 16px 36px rgba(0,0,0,.2) !important;
+}
+.why-ajartivo .why-card h4 { color:#f3f4f8 !important; }
+.why-ajartivo .why-card p { color:#aab2c2 !important; }
+
+.footer {
+  margin-top:0 !important;
+  color:#e8ebf3 !important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(124,92,246,.12),transparent 38%),
+    radial-gradient(ellipse at 92% 30%,rgba(214,255,103,.045),transparent 34%),
+    linear-gradient(180deg,#0d111c 0%,#090c14 100%) !important;
+  border-top:1px solid rgba(255,255,255,.08) !important;
+}
+.footer-plan-showcase {
+  background:
+    radial-gradient(circle at 0% 0%,rgba(167,139,250,.12),transparent 38%),
+    radial-gradient(circle at 100% 100%,rgba(214,255,103,.055),transparent 34%),
+    linear-gradient(145deg,#171c2a,#101521) !important;
+  border-color:rgba(255,255,255,.09) !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.24) !important;
+}
+.footer-plan-kicker {
+  color:#d6ff67 !important;
+  background:rgba(214,255,103,.09) !important;
+  border:1px solid rgba(214,255,103,.15) !important;
+}
+.footer-plan-intro h2 { color:#f5f6fb !important; }
+.footer-plan-card,
+.footer-plan-card-free {
+  background:linear-gradient(145deg,#1c2231,#141a27) !important;
+  border-color:rgba(255,255,255,.09) !important;
+  box-shadow:0 18px 38px rgba(0,0,0,.2) !important;
+}
+.footer-plan-card-premium {
+  background:
+    radial-gradient(circle at 100% 0,rgba(214,255,103,.08),transparent 44%),
+    linear-gradient(145deg,#242337,#171a29) !important;
+  border-color:rgba(167,139,250,.22) !important;
+}
+.footer-plan-card h3 { color:#f3f4f8 !important; }
+.footer-plan-card p,
+.footer-plan-points li { color:#aeb6c6 !important; }
+.footer-plan-points li::before { background:#d6ff67 !important; }
+.footer-plan-label {
+  color:#11151e !important;
+  background:#d6ff67 !important;
+}
+.footer-plan-card-premium .footer-plan-label {
+  color:#11151e !important;
+  background:#b8a1ff !important;
+}
+.footer-plan-actions a:first-child {
+  color:#11151e !important;
+  background:#d6ff67 !important;
+  box-shadow:0 10px 24px rgba(214,255,103,.12) !important;
+}
+.footer-plan-actions a:last-child {
+  color:#e7eaf2 !important;
+  background:#252b3a !important;
+  border-color:rgba(255,255,255,.1) !important;
+}
+.footer-container { background:transparent !important; }
+.footer h3,.footer h4 { color:#f2f4fa !important; }
+.footer p,.footer ul li a { color:#9ba5b8 !important; }
+.footer ul li a:hover { color:#d6ff67 !important; }
+.footer-social-link {
+  background:#1b2130 !important;
+  border-color:rgba(255,255,255,.09) !important;
+  box-shadow:none !important;
+}
+.footer-social-label { color:#cbd1de !important; }
+.footer-bottom {
+  color:#8f99ad !important;
+  border-top-color:rgba(255,255,255,.09) !important;
+}
+@media (max-width:640px) {
+  .why-ajartivo { padding:38px 16px !important; }
+  .why-ajartivo .why-grid { gap:10px !important; }
+  .why-ajartivo .why-card { min-height:unset !important; padding:18px 15px !important; }
+  .footer-plan-showcase { padding:20px !important; border-radius:20px !important; }
+  .footer-plan-card { padding:20px !important; border-radius:18px !important; }
+  .footer-container { padding:40px 18px 18px !important; }
+}
