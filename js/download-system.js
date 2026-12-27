@@ -708,33 +708,36 @@
         const seoBaseTitle = getProductSeoBaseTitle(product);
         const seoTitle = cleanText(overrides && overrides.title) || `${seoBaseTitle} - AJartivo`;
         const description = cleanText(overrides && overrides.description) || getProductSeoDescription(product, seoBaseTitle);
+        const metaDescription = getProductMetaDescription(product, seoBaseTitle, description);
         const image = cleanText(overrides && overrides.image) || getSeoImageUrl(product, seoBaseTitle);
         const absoluteImage = toAbsoluteUrl(image);
         const canonicalUrl = cleanText(window.AjArtivoCurrentProductUrl) || stripUrlHash(window.location.href);
 
         document.title = seoTitle;
-        setMetaTag("name", "description", description);
+        setMetaTag("name", "description", metaDescription);
         setMetaTag("property", "og:type", "product");
         setMetaTag("property", "og:title", seoTitle);
-        setMetaTag("property", "og:description", description);
+        setMetaTag("property", "og:description", metaDescription);
         setMetaTag("property", "og:image", absoluteImage);
         setMetaTag("property", "og:image:alt", seoBaseTitle);
         setMetaTag("property", "og:url", canonicalUrl);
         setMetaTag("property", "og:site_name", "AJartivo");
         setMetaTag("name", "twitter:card", "summary_large_image");
         setMetaTag("name", "twitter:title", seoTitle);
-        setMetaTag("name", "twitter:description", description);
+        setMetaTag("name", "twitter:description", metaDescription);
         setMetaTag("name", "twitter:image", absoluteImage);
         setMetaTag("name", "twitter:image:alt", seoBaseTitle);
         updateCanonicalLink(canonicalUrl);
         updateProductJsonLd(product, {
             title: seoBaseTitle,
-            description: description,
+            description: metaDescription,
             image: absoluteImage,
             url: canonicalUrl
         });
 
-        if (product && product.is_placeholder === true) {
+        const productSlug = cleanText(product && product.slug).toLowerCase();
+        const isTestProduct = productSlug === "test-2" || productSlug === "test-payment";
+        if ((product && product.is_placeholder === true) || isTestProduct) {
             setMetaTag("name", "robots", "noindex,follow");
         } else {
             setMetaTag("name", "robots", "index,follow");
@@ -839,6 +842,29 @@
         }
 
         return baseTitle.replace(/\s+/g, " ").trim() || "AJartivo Product";
+    }
+
+    function getProductMetaDescription(product, seoBaseTitle, fullDescription) {
+        let text = cleanText(fullDescription)
+            .replace(/^product description\\s*/i, '')
+            .replace(/^[“”"']+/, '')
+            .replace(/\\s+/g, ' ')
+            .trim();
+
+        if (/high-quality design file with clean and professional layout/i.test(text)) {
+            const format = cleanText(getProductSeoCategoryLabel(product)) || 'Design';
+            const title = cleanText(seoBaseTitle) || 'Creative asset';
+            text = title + ' is a ' + format + ' design available on AJartivo. View the preview and choose access for your creative project.';
+        }
+
+        if (text.length > 158) {
+            let shortened = text.slice(0, 155);
+            const lastSpace = shortened.lastIndexOf(' ');
+            if (lastSpace > 110) shortened = shortened.slice(0, lastSpace);
+            text = shortened.replace(/[.,;:!?-]+$/, '').trim() + '.';
+        }
+
+        return text;
     }
 
     function getProductSeoDescription(product, seoBaseTitle) {
