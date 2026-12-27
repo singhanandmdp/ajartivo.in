@@ -336,3 +336,6 @@ body.login-theme {
         margin: 0;
     }
 }
+
+/* AJARTIVO — account access */
+body.login-theme{background:radial-gradient(ellipse at 12% 12%,rgba(132,93,255,.22),transparent 30%),radial-gradient(ellipse at 90% 80%,rgba(214,255,103,.08),transparent 24%),#090b13!important}

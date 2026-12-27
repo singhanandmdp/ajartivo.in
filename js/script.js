@@ -1,3 +1,47 @@
+
+/* Give transparent PNG artwork a soft, artwork-matched presentation canvas. */
+if (!window.applyArtMatchedCanvas) {
+    window.applyArtMatchedCanvas = function (root) {
+        const scope = root && root.querySelectorAll ? root : document;
+        scope.querySelectorAll(".homepage-card-media .homepage-card-image").forEach((img) => {
+            if (img.dataset.canvasScan === "done") return;
+            img.dataset.canvasScan = "done";
+            const media = img.closest(".homepage-card-media");
+            if (!media) return;
+            const badge = media.querySelector(".homepage-type-chip");
+            const source = (img.currentSrc || img.src || "").split("?")[0].toLowerCase();
+            const isPng = /\\.png$/.test(source) || (badge && badge.textContent.trim().toLowerCase() === "png");
+            if (!isPng) return;
+            media.classList.add("has-transparent-art");
+            const paint = () => {
+                if (!img.naturalWidth || !img.naturalHeight) return;
+                try {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = 24; canvas.height = 24;
+                    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+                    ctx.drawImage(img, 0, 0, 24, 24);
+                    const pixels = ctx.getImageData(0, 0, 24, 24).data;
+                    let transparent = 0, count = 0, red = 0, green = 0, blue = 0;
+                    for (let i = 0; i < pixels.length; i += 4) {
+                        if (pixels[i + 3] < 220) { transparent++; continue; }
+                        const brightness = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
+                        if (brightness < 18 || brightness > 247) continue;
+                        red += pixels[i]; green += pixels[i + 1]; blue += pixels[i + 2]; count++;
+                    }
+                    if (transparent < 24 * 24 * 0.08 || !count) return;
+                    const pastel = [red / count, green / count, blue / count].map(v => Math.round(v * 0.22 + 255 * 0.78));
+                    media.style.setProperty("--art-canvas", "rgb(" + pastel.join(" ") + ")");
+                    media.classList.add("has-art-colour");
+                } catch (error) {
+                    /* Keep the visible checkerboard when cross-origin sampling is blocked. */
+                }
+            };
+            if (img.complete) paint();
+            else img.addEventListener("load", paint, { once: true });
+        });
+    };
+}
+
 const AJARTIVO_BOOT_KEY = "__ajartivoScriptBooted";
 const AJARTIVO_PARTIAL_CACHE_VERSION = "20260605-1";
 const AJARTIVO_PARTIAL_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
@@ -959,6 +1003,7 @@ function renderSearchDesignCards(container, designs) {
         });
 
     container.replaceChildren(fragment);
+    window.applyArtMatchedCanvas(container);
     container.dataset.renderSignature = signature;
 }
 
@@ -1756,32 +1801,59 @@ function initSidebarMenu() {
     const sidebar = document.getElementById("sidebarMenu");
     const overlay = document.getElementById("menuOverlay");
     const closeBtn = document.getElementById("sidebarClose");
+    if (!sidebar) return;
 
-    if (menuBtn && sidebar && menuBtn.dataset.menuReady !== "true") {
+    const isDesktop = () => window.matchMedia("(min-width: 1025px)").matches;
+    const closeMobile = () => {
+        sidebar.classList.remove("active");
+        if (overlay) overlay.classList.remove("active");
+        document.body.classList.remove("sidebar-open");
+        if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open navigation");
+        }
+    };
+    const openMobile = () => {
+        sidebar.classList.add("active");
+        if (overlay) overlay.classList.add("active");
+        document.body.classList.add("sidebar-open");
+        if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "true");
+            menuBtn.setAttribute("aria-label", "Close navigation");
+        }
+    };
+
+    if (menuBtn && menuBtn.dataset.menuReady !== "true") {
+        menuBtn.setAttribute("aria-controls", "sidebarMenu");
+        menuBtn.setAttribute("aria-expanded", "false");
         menuBtn.addEventListener("click", () => {
-            sidebar.classList.add("active");
-            if (overlay) overlay.classList.add("active");
-            document.body.classList.add("sidebar-open");
+            if (isDesktop()) {
+                const collapsed = document.body.classList.toggle("sidebar-collapsed");
+                menuBtn.setAttribute("aria-expanded", String(!collapsed));
+                menuBtn.setAttribute("aria-label", collapsed ? "Show navigation" : "Hide navigation");
+                return;
+            }
+            if (sidebar.classList.contains("active")) closeMobile();
+            else openMobile();
         });
         menuBtn.dataset.menuReady = "true";
     }
 
-    if (overlay && sidebar && overlay.dataset.menuReady !== "true") {
-        overlay.addEventListener("click", () => {
-            sidebar.classList.remove("active");
-            overlay.classList.remove("active");
-            document.body.classList.remove("sidebar-open");
-        });
+    if (overlay && overlay.dataset.menuReady !== "true") {
+        overlay.addEventListener("click", closeMobile);
         overlay.dataset.menuReady = "true";
     }
-
-    if (closeBtn && sidebar && closeBtn.dataset.menuReady !== "true") {
-        closeBtn.addEventListener("click", () => {
-            sidebar.classList.remove("active");
-            if (overlay) overlay.classList.remove("active");
-            document.body.classList.remove("sidebar-open");
-        });
+    if (closeBtn && closeBtn.dataset.menuReady !== "true") {
+        closeBtn.addEventListener("click", closeMobile);
         closeBtn.dataset.menuReady = "true";
+    }
+
+    if (!window.ajSidebarResizeBound) {
+        window.addEventListener("resize", () => {
+            if (isDesktop()) closeMobile();
+            else document.body.classList.remove("sidebar-collapsed");
+        }, { passive: true });
+        window.ajSidebarResizeBound = true;
     }
 }
 
