@@ -435,6 +435,16 @@
 
                         await refreshAccountSummary();
                         emitAccountUpdated(result.account || null);
+                        if (window.AjArtivoAnalytics) window.AjArtivoAnalytics.track("purchase", {
+                            transaction_id: cleanText(result && (result.payment_id || response.razorpay_payment_id)),
+                            currency: cleanText(order && order.currency) || "INR",
+                            items: [{
+                                item_id: cleanText(planId),
+                                item_name: cleanText(order && order.plan_name) || "Premium Subscription",
+                                item_category: "subscription",
+                                quantity: 1
+                            }]
+                        });
                         resolve(result);
                     } catch (error) {
                         reject(error);
@@ -780,6 +790,11 @@
                     });
                     const downloadAsset = await ensurePreparedDownload();
                     triggerBrowserDownload(downloadAsset.objectUrl, downloadAsset.fileName);
+                    if (window.AjArtivoAnalytics) window.AjArtivoAnalytics.track("design_download_started", {
+                        design_id: cleanText(product && product.id),
+                        design_name: cleanText(product && product.title),
+                        access_type: "paid_or_premium"
+                    });
                     services.addDownloadHistoryItem({
                         ...product,
                         download_link: downloadAsset.fileName
@@ -907,6 +922,11 @@
             waitSeconds: 5,
             onDownload: async function () {
                 triggerBrowserDownload(directUrl, fileName);
+                if (window.AjArtivoAnalytics) window.AjArtivoAnalytics.track("design_download_started", {
+                    design_id: cleanText(product && product.id),
+                    design_name: cleanText(product && product.title),
+                    access_type: "free"
+                });
                 services.addDownloadHistoryItem({
                     ...product,
                     download_link: fileName
@@ -1895,6 +1915,17 @@
     }
 
     function emitPurchaseCompleted(product, authContext, result) {
+        if (window.AjArtivoAnalytics) window.AjArtivoAnalytics.track("purchase", {
+            transaction_id: cleanText(result && result.payment_id),
+            currency: cleanText(result && result.currency) || "INR",
+            items: [{
+                item_id: cleanText(product && product.id),
+                item_name: cleanText(product && product.title) || "AJartivo Design",
+                item_category: "digital_design",
+                quantity: 1
+            }]
+        });
+
         window.dispatchEvent(new CustomEvent("ajartivo:purchase-completed", {
             detail: {
                 designId: cleanText(product && product.id),
